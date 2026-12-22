@@ -130,7 +130,7 @@ class AccountDetailActivity : AppCompatActivity() {
         toolbar.title = acc.name
         toolbar.menu.findItem(R.id.action_pause)?.title =
             getString(if (acc.isPaused) R.string.resume else R.string.pause)
-        tvDue.text = String.format("%.0f", acc.totalGave)
+        tvDue.text = String.format("%.0f", acc.due)
         tvDeposited.text = String.format("%.0f", acc.totalGot)
         adapter.update(db.getTransactions(accountId))
     }
@@ -248,7 +248,7 @@ class AccountDetailActivity : AppCompatActivity() {
         sb.append("Hisab E Unnoti - Build by PEERLESS\n")
         sb.append("==================================\n")
         sb.append("Name: ${acc.name}\nPhone: ${acc.phone}\n")
-        sb.append("Total Gave: ${acc.totalGave}\nDeposited (Got): ${acc.totalGot}\n")
+        sb.append("Receivable (Due): ${acc.due}\nDeposited (Got): ${acc.totalGot}\n")
         sb.append("----------------------------------\n")
         transactions.forEach {
             sb.append("${it.date} ${it.time} | Gave: ${it.gave} | Got: ${it.got} | Note: ${it.note}\n")
