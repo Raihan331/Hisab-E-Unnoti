@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Hisab E Unnoti</string>
+    <string name="settings">সেটিংস</string>
+    <string name="night_mode">নাইট মোড</string>
+    <string name="language">ভাষা পরিবর্তন করুন</string>
+    <string name="app_version">অ্যাপ ভার্সন</string>
+    <string name="total_received">মোট পেয়েছি</string>
+    <string name="total_due">মোট বাকি</string>
+    <string name="search_hint">নাম বা নাম্বার দিয়ে খুঁজুন...</string>
+    <string name="new_account">নতুন হিসাব</string>
+    <string name="name_hint">নাম</string>
+    <string name="phone_hint">নাম্বার</string>
+    <string name="add">যুক্ত করুন</string>
+    <string name="edit">এডিট</string>
+    <string name="delete">ডিলিট</string>
+    <string name="pause">পজ করুন</string>
+    <string name="resume">চালু করুন</string>
+    <string name="paused_label">(পজ করা আছে)</string>
+    <string name="will_get">পাবো</string>
+    <string name="deposited">জমা হয়েছে</string>
+    <string name="download_txt">হিসাব ডাউনলোড (.txt)</string>
+    <string name="gave_hint">দিলাম (বিয়োগ)</string>
+    <string name="got_hint">পেলাম (যোগ)</string>
+    <string name="note_hint">নোট লিখুন...</string>
+    <string name="save_entry">হিসাব সেভ করুন</string>
+    <string name="build_by">Build by PEERLESS</string>
+</resources>
