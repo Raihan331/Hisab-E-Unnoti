@@ -1,38 +1,81 @@
-package com.peerless.hisabeunnoti
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
+    app:cardCornerRadius="6dp"
+    app:cardBackgroundColor="@color/card_bg">
 
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.TextView
-import androidx.recyclerview.widget.RecyclerView
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp">
 
-class TransactionAdapter(private var items: List<Transaction>) : RecyclerView.Adapter<TransactionAdapter.VH>() {
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-    class VH(v: View) : RecyclerView.ViewHolder(v) {
-        val date: TextView = v.findViewById(R.id.tvTrxDate)
-        val gave: TextView = v.findViewById(R.id.tvTrxGave)
-        val got: TextView = v.findViewById(R.id.tvTrxGot)
-        val note: TextView = v.findViewById(R.id.tvTrxNote)
-    }
+            <TextView
+                android:id="@+id/tvTrxDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary" />
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val v = LayoutInflater.from(parent.context).inflate(R.layout.item_transaction, parent, false)
-        return VH(v)
-    }
+            <TextView
+                android:id="@+id/tvTrxGave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/red_due"
+                android:textStyle="bold"
+                android:layout_marginEnd="12dp" />
 
-    override fun onBindViewHolder(holder: VH, position: Int) {
-        val t = items[position]
-        holder.date.text = "${t.date}  ${t.time}"
-        holder.gave.text = if (t.gave > 0) "-${String.format("%.0f", t.gave)}" else ""
-        holder.got.text = if (t.got > 0) "+${String.format("%.0f", t.got)}" else ""
-        holder.note.text = t.note
-        holder.note.visibility = if (t.note.isBlank()) View.GONE else View.VISIBLE
-    }
+            <TextView
+                android:id="@+id/tvTrxGot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/green_received"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-    override fun getItemCount() = items.size
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="4dp">
 
-    fun update(newList: List<Transaction>) {
-        items = newList
-        notifyDataSetChanged()
-    }
-}
+            <TextView
+                android:id="@+id/tvTrxNote"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="13sp"
+                android:textColor="@color/text_primary" />
+
+            <ImageButton
+                android:id="@+id/btnEditTrx"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_edit"
+                app:tint="@color/primary"
+                android:contentDescription="Edit" />
+
+            <ImageButton
+                android:id="@+id/btnDeleteTrx"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_delete"
+                app:tint="@color/red_due"
+                android:contentDescription="Delete" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
