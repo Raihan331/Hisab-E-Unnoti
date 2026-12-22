@@ -76,7 +76,11 @@ class AccountDetailActivity : AppCompatActivity() {
 
         val rv = findViewById<RecyclerView>(R.id.rvTransactions)
         rv.layoutManager = LinearLayoutManager(this)
-        adapter = TransactionAdapter(emptyList())
+        adapter = TransactionAdapter(
+            emptyList(),
+            onEdit = { trx -> showEditTransactionDialog(trx) },
+            onDelete = { trx -> showDeleteTransactionDialog(trx) }
+        )
         rv.adapter = adapter
 
         updateDateTimeButtons()
@@ -142,6 +146,44 @@ class AccountDetailActivity : AppCompatActivity() {
             .setView(view)
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 db.updateAccount(acc.id, etName.text.toString().trim(), etPhone.text.toString().trim())
+                refresh()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun showEditTransactionDialog(trx: Transaction) {
+        val view = LayoutInflater.from(this).inflate(R.layout.dialog_edit_transaction, null)
+        val etGave = view.findViewById<EditText>(R.id.etEditGave).apply {
+            if (trx.gave > 0) setText(String.format("%.0f", trx.gave))
+        }
+        val etGot = view.findViewById<EditText>(R.id.etEditGot).apply {
+            if (trx.got > 0) setText(String.format("%.0f", trx.got))
+        }
+        val etNote = view.findViewById<EditText>(R.id.etEditNote).apply {
+            setText(trx.note)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.edit)
+            .setView(view)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val newGave = etGave.text.toString().toDoubleOrNull() ?: 0.0
+                val newGot = etGot.text.toString().toDoubleOrNull() ?: 0.0
+                val newNote = etNote.text.toString().trim()
+                db.updateTransaction(trx.id, newGave, newGot, newNote)
+                refresh()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun showDeleteTransactionDialog(trx: Transaction) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.delete)
+            .setMessage("এই হিসাবটি কি মুছে ফেলতে চান?")
+            .setPositiveButton(R.string.delete) { _, _ ->
+                db.deleteTransaction(trx.id)
                 refresh()
             }
             .setNegativeButton(android.R.string.cancel, null)
