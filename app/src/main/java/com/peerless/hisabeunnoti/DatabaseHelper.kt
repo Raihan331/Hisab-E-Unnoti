@@ -79,10 +79,12 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "hisab_e_unno
         writableDatabase.insert("transactions", null, cv)
     }
 
-    fun updateTransaction(id: Long, gave: Double, got: Double, note: String) {
+    fun updateTransaction(id: Long, gave: Double, got: Double, date: String, time: String, note: String) {
         val cv = ContentValues().apply {
             put("gave", gave)
             put("got", got)
+            put("date", date)
+            put("time", time)
             put("note", note)
         }
         writableDatabase.update("transactions", cv, "id=?", arrayOf(id.toString()))
