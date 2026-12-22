@@ -130,7 +130,7 @@ class AccountDetailActivity : AppCompatActivity() {
         toolbar.title = acc.name
         toolbar.menu.findItem(R.id.action_pause)?.title =
             getString(if (acc.isPaused) R.string.resume else R.string.pause)
-        tvDue.text = String.format("%.0f", acc.due)
+        tvDue.text = String.format("%.0f", acc.totalGave)
         tvDeposited.text = String.format("%.0f", acc.totalGot)
         adapter.update(db.getTransactions(accountId))
     }
@@ -193,19 +193,8 @@ class AccountDetailActivity : AppCompatActivity() {
             ).show()
         }
 
-        btnEditTime.setOnClickListener {
-            TimePickerDialog(
-                this,
-                { _, h, min ->
-                    editCal.set(Calendar.HOUR_OF_DAY, h)
-                    editCal.set(Calendar.MINUTE, min)
-                    selectedTime = SimpleDateFormat("hh:mm a", Locale.US).format(editCal.time)
-                    btnEditTime.text = selectedTime
-                },
-                editCal.get(Calendar.HOUR_OF_DAY),
-                editCal.get(Calendar.MINUTE),
-                false
-            ).show()
+        btnTimeDialogSetup(btnEditTime, editCal) { newTime ->
+            selectedTime = newTime
         }
 
         AlertDialog.Builder(this)
@@ -220,6 +209,24 @@ class AccountDetailActivity : AppCompatActivity() {
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
+    }
+
+    private fun btnTimeDialogSetup(btn: Button, cal: Calendar, onSelected: (String) -> Unit) {
+        btn.setOnClickListener {
+            TimePickerDialog(
+                this,
+                { _, h, min ->
+                    cal.set(Calendar.HOUR_OF_DAY, h)
+                    cal.set(Calendar.MINUTE, min)
+                    val formatted = SimpleDateFormat("hh:mm a", Locale.US).format(cal.time)
+                    btn.text = formatted
+                    onSelected(formatted)
+                },
+                cal.get(Calendar.HOUR_OF_DAY),
+                cal.get(Calendar.MINUTE),
+                false
+            ).show()
+        }
     }
 
     private fun showDeleteTransactionDialog(trx: Transaction) {
@@ -241,7 +248,7 @@ class AccountDetailActivity : AppCompatActivity() {
         sb.append("Hisab E Unnoti - Build by PEERLESS\n")
         sb.append("==================================\n")
         sb.append("Name: ${acc.name}\nPhone: ${acc.phone}\n")
-        sb.append("Receivable (Due): ${acc.due}\nDeposited: ${acc.totalGot}\n")
+        sb.append("Total Gave: ${acc.totalGave}\nDeposited (Got): ${acc.totalGot}\n")
         sb.append("----------------------------------\n")
         transactions.forEach {
             sb.append("${it.date} ${it.time} | Gave: ${it.gave} | Got: ${it.got} | Note: ${it.note}\n")
