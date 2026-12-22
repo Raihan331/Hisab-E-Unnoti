@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Hisab E Unnoti</string>
+    <string name="settings">الإعدادات</string>
+    <string name="night_mode">الوضع الليلي</string>
+    <string name="language">تغيير اللغة</string>
+    <string name="app_version">إصدار التطبيق</string>
+    <string name="total_received">إجمالي المستلم</string>
+    <string name="total_due">إجمالي المتبقي</string>
+    <string name="search_hint">ابحث بالاسم أو الرقم...</string>
+    <string name="new_account">حساب جديد</string>
+    <string name="name_hint">الاسم</string>
+    <string name="phone_hint">رقم الهاتف</string>
+    <string name="add">إضافة</string>
+    <string name="edit">تعديل</string>
+    <string name="delete">حذف</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="resume">استئناف</string>
+    <string name="paused_label">(متوقف)</string>
+    <string name="will_get">المتبقي</string>
+    <string name="deposited">المودع</string>
+    <string name="download_txt">تحميل التقرير (.txt)</string>
+    <string name="gave_hint">أعطيت (-)</string>
+    <string name="got_hint">استلمت (+)</string>
+    <string name="note_hint">اكتب ملاحظة...</string>
+    <string name="save_entry">حفظ</string>
+    <string name="build_by">Build by PEERLESS</string>
+</resources>
