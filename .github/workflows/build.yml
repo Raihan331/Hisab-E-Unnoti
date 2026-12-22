@@ -1,4 +1,4 @@
-name: Build Hisab E Unnoti APK & Keystore
+name: Build Hisab E Unnoti APK (From Secrets)
 
 on:
   push:
@@ -24,32 +24,27 @@ jobs:
         with:
           gradle-version: 8.4
 
-      - name: Generate Release Keystore
+      - name: Decode Keystore from Secrets
         run: |
           mkdir -p keystore_out
-          keytool -genkey -v -keystore keystore_out/hisab_release.jks \
-            -alias hisabeunnotikey906 \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass hisabeunnoti906 -keypass hisabeunnoti906 \
-            -dname "CN=PEERLESS, OU=Dev, O=PEERLESS, L=Dhaka, ST=Dhaka, C=BD"
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > keystore_out/hisab_release.jks
 
       - name: Build Signed Release APK
         run: |
           gradle assembleRelease \
             -Pandroid.injected.signing.store.file=${{ github.workspace }}/keystore_out/hisab_release.jks \
-            -Pandroid.injected.signing.store.password=hisabeunnoti906 \
-            -Pandroid.injected.signing.key.alias=hisabeunnotikey906 \
-            -Pandroid.injected.signing.key.password=hisabeunnoti906
-      - name: Bundle APK and Keystore into single ZIP
+            -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD }}" \
+            -Pandroid.injected.signing.key.alias="${{ secrets.KEY_ALIAS }}" \
+            -Pandroid.injected.signing.key.password="${{ secrets.KEY_PASSWORD }}"
+
+      - name: Bundle APK into ZIP
         run: |
           mkdir -p final_output
           cp app/build/outputs/apk/release/app-release.apk final_output/HisabEUnnoti.apk
-          cp keystore_out/hisab_release.jks final_output/hisab_release.jks
-          echo "Alias: hisabeunnotikey906 | StorePass: hisabeunnoti906 | KeyPass: hisabeunnoti906" > final_output/keystore_info.txt
-          cd final_output && zip -r ../HisabEUnnoti-Release-And-Keystore.zip .
+          cd final_output && zip -r ../HisabEUnnoti-Release.zip .
 
       - name: Upload ZIP Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HisabEUnnoti-Release-And-Keystore
-          path: HisabEUnnoti-Release-And-Keystore.zip
+          name: HisabEUnnoti-Release
+          path: HisabEUnnoti-Release.zip
