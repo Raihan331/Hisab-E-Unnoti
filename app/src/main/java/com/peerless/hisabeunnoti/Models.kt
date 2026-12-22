@@ -8,8 +8,8 @@ data class Account(
     val totalGave: Double,
     val totalGot: Double
 ) {
-    // দিলাম (খরচ) এর চেয়ে পেলাম (জমা) কম হলে বাকি দেখাবে, নাহলে ০
-    val due: Double get() = if (totalGave > totalGot) totalGave - totalGot else 0.0
+    // দিলাম - পেলাম (ধনাত্মক বা ঋণাত্মক যা আসবে তাই দেখাবে)
+    val due: Double get() = totalGave - totalGot
     val net: Double get() = totalGot - totalGave
 }
 
