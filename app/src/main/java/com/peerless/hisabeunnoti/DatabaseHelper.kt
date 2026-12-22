@@ -79,6 +79,19 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "hisab_e_unno
         writableDatabase.insert("transactions", null, cv)
     }
 
+    fun updateTransaction(id: Long, gave: Double, got: Double, note: String) {
+        val cv = ContentValues().apply {
+            put("gave", gave)
+            put("got", got)
+            put("note", note)
+        }
+        writableDatabase.update("transactions", cv, "id=?", arrayOf(id.toString()))
+    }
+
+    fun deleteTransaction(id: Long) {
+        writableDatabase.delete("transactions", "id=?", arrayOf(id.toString()))
+    }
+
     fun getAllAccounts(query: String = ""): List<Account> {
         val list = mutableListOf<Account>()
         val sql = """
