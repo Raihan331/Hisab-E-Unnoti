@@ -6,6 +6,7 @@
     <string name="app_version">إصدار التطبيق</string>
     <string name="total_received">إجمالي المستلم</string>
     <string name="total_due">إجمالي المتبقي</string>
+    <string name="total_given">أعطيت</string>
     <string name="search_hint">ابحث بالاسم أو الرقم...</string>
     <string name="new_account">حساب جديد</string>
     <string name="name_hint">الاسم</string>
