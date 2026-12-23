@@ -6,6 +6,7 @@
     <string name="app_version">অ্যাপ ভার্সন</string>
     <string name="total_received">মোট পেয়েছি</string>
     <string name="total_due">মোট বাকি</string>
+    <string name="total_given">দিয়েছি</string>
     <string name="search_hint">নাম বা নাম্বার দিয়ে খুঁজুন...</string>
     <string name="new_account">নতুন হিসাব</string>
     <string name="name_hint">নাম</string>
