@@ -6,6 +6,7 @@
     <string name="app_version">App Version</string>
     <string name="total_received">Total Received</string>
     <string name="total_due">Total Due</string>
+    <string name="total_given">Given</string>
     <string name="search_hint">Search by name or phone...</string>
     <string name="new_account">New Account</string>
     <string name="name_hint">Name</string>
