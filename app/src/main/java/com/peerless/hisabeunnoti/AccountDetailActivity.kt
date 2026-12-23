@@ -12,6 +12,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
@@ -28,6 +29,7 @@ class AccountDetailActivity : AppCompatActivity() {
     private lateinit var toolbar: MaterialToolbar
     private lateinit var tvGiven: TextView
     private lateinit var tvDue: TextView
+    private lateinit var tvDueLabel: TextView
     private lateinit var tvDeposited: TextView
     private lateinit var btnDate: Button
     private lateinit var btnTime: Button
@@ -68,6 +70,7 @@ class AccountDetailActivity : AppCompatActivity() {
 
         tvGiven = findViewById(R.id.tvDetailGiven)
         tvDue = findViewById(R.id.tvDetailDue)
+        tvDueLabel = findViewById(R.id.tvDetailDueLabel)
         tvDeposited = findViewById(R.id.tvDetailDeposited)
         btnDate = findViewById(R.id.btnDate)
         btnTime = findViewById(R.id.btnTime)
@@ -135,6 +138,14 @@ class AccountDetailActivity : AppCompatActivity() {
         tvGiven.text = String.format("%.0f", acc.totalGave)
         tvDeposited.text = String.format("%.0f", acc.totalGot)
         tvDue.text = String.format("%.0f", acc.due)
+
+        val dueColor = ContextCompat.getColor(
+            this,
+            if (acc.due > 0) R.color.red_due else R.color.green_received
+        )
+        tvDue.setTextColor(dueColor)
+        tvDueLabel.setTextColor(dueColor)
+
         adapter.update(db.getTransactions(accountId))
     }
 
