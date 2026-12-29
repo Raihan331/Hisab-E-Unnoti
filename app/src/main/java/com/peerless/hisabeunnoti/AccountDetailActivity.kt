@@ -105,8 +105,8 @@ class AccountDetailActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnSaveEntry).setOnClickListener {
-            val gave = etGave.text.toString().toDoubleOrNull() ?: 0.0
-            val got = etGot.text.toString().toDoubleOrNull() ?: 0.0
+            val gave = parseAmount(etGave.text.toString())
+            val got = parseAmount(etGot.text.toString())
             val note = etNote.text.toString().trim()
             if (gave > 0 || got > 0) {
                 db.addTransaction(accountId, gave, got, btnDate.text.toString(), btnTime.text.toString(), note)
@@ -122,6 +122,23 @@ class AccountDetailActivity : AppCompatActivity() {
         }
 
         refresh()
+    }
+
+    // বাংলা বা আরবি সংখ্যা থাকলেও সেটিকে ইংরেজি Double-এ কনভার্ট করবে
+    private fun parseAmount(raw: String): Double {
+        val bn = charArrayOf('০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯')
+        val ar = charArrayOf('٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩')
+        val sb = StringBuilder()
+        for (ch in raw.trim()) {
+            val bnIdx = bn.indexOf(ch)
+            val arIdx = ar.indexOf(ch)
+            when {
+                bnIdx != -1 -> sb.append(bnIdx)
+                arIdx != -1 -> sb.append(arIdx)
+                else -> sb.append(ch)
+            }
+        }
+        return sb.toString().toDoubleOrNull() ?: 0.0
     }
 
     private fun updateDateTimeButtons() {
@@ -169,10 +186,10 @@ class AccountDetailActivity : AppCompatActivity() {
     private fun showEditTransactionDialog(trx: Transaction) {
         val view = LayoutInflater.from(this).inflate(R.layout.dialog_edit_transaction, null)
         val etGave = view.findViewById<EditText>(R.id.etEditGave).apply {
-            if (trx.gave > 0) setText(String.format("%.0f", trx.gave))
+            if (trx.gave > 0) setText(String.format(Locale.US, "%.0f", trx.gave))
         }
         val etGot = view.findViewById<EditText>(R.id.etEditGot).apply {
-            if (trx.got > 0) setText(String.format("%.0f", trx.got))
+            if (trx.got > 0) setText(String.format(Locale.US, "%.0f", trx.got))
         }
         val etNote = view.findViewById<EditText>(R.id.etEditNote).apply {
             setText(trx.note)
@@ -215,8 +232,8 @@ class AccountDetailActivity : AppCompatActivity() {
             .setTitle(R.string.edit)
             .setView(view)
             .setPositiveButton(android.R.string.ok) { _, _ ->
-                val newGave = etGave.text.toString().toDoubleOrNull() ?: 0.0
-                val newGot = etGot.text.toString().toDoubleOrNull() ?: 0.0
+                val newGave = parseAmount(etGave.text.toString())
+                val newGot = parseAmount(etGot.text.toString())
                 val newNote = etNote.text.toString().trim()
                 db.updateTransaction(trx.id, newGave, newGot, selectedDate, selectedTime, newNote)
                 refresh()
